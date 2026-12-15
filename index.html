@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>馬太鞍溪堰塞湖潰決後現況及減災策略</title>
+<meta name="claude:search" content="馬太鞍溪堰塞湖潰決後現況及減災策略的一頁式簡報網頁，以手機直式閱讀為主。內容依序為重點結論與對策建議、分區土砂量與雨量、新生堰塞湖情境、河道河道坡降與沖淤關係、防砂壩參考位置，共五張互動圖表，點按圖面可查看數值。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* 版面構想: 單欄直式長頁，像一份摺起來的公文摘要；最上方結論卡，其下兩個分析章節各以「資料、資訊、對策」收束 */
+:root{
+  --bg:#f3f5f1;
+  --surface:#ffffff;
+  --ink:#1b241e;
+  --muted:#5b665e;
+  --line:#d6ddd4;
+  --accent:#2c5f2d;      /* 深森綠 */
+  --accent-soft:#e6efe1;
+  --mark:#8a1c1c;        /* 沖刷、最新期酒紅 */
+  --fill:#2e6fa3;        /* 淤積藍 */
+  --sT:#1b241e; --sA:#6b9541; --sB:#c0392b; --sC:#2e6fa3; --sD:#7a7a7a; --grid:#e3e8e1;
+  --e1:#f7a58a; --e2:#f47f5f; --e3:#e2543a; --e4:#c2161b; --e5:#67000d; --pre:#238b45;
+  --dam:#b26a00; --damfill:#f4c27a; --slip:#7b1fa2; --terrain:#d4d8d2;
+  --font-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131a15; --surface:#1c251f; --ink:#e8eee8; --muted:#a3b0a6; --line:#34423a;
+    --accent:#8fc48a; --accent-soft:#24362a; --mark:#f0908a; --fill:#7fb6e0;
+    --sT:#e8eee8; --sA:#9cc56f; --sB:#e8695b; --sC:#6faedd; --sD:#a9a9a9; --grid:#2c3830;
+    --e1:#7d3a30; --e2:#a34a3c; --e3:#c9604f; --e4:#e98a74; --e5:#ffc2b0; --pre:#5fc27e;
+    --dam:#f0a840; --damfill:#7a5a22; --slip:#cf8cf0; --terrain:#39453d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131a15; --surface:#1c251f; --ink:#e8eee8; --muted:#a3b0a6; --line:#34423a;
+  --accent:#8fc48a; --accent-soft:#24362a; --mark:#f0908a; --fill:#7fb6e0;
+    --sT:#e8eee8; --sA:#9cc56f; --sB:#e8695b; --sC:#6faedd; --sD:#a9a9a9; --grid:#2c3830;
+    --e1:#7d3a30; --e2:#a34a3c; --e3:#c9604f; --e4:#e98a74; --e5:#ffc2b0; --pre:#5fc27e;
+    --dam:#f0a840; --damfill:#7a5a22; --slip:#cf8cf0; --terrain:#39453d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.page{max-width:960px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:6px solid var(--accent)}
+.eyebrow{font-size:14px;color:var(--muted);letter-spacing:.04em;margin-top:10px}
+h1{font-family:var(--font-display);font-weight:900;font-size:30px;line-height:1.3;margin:10px 0 0;text-wrap:balance}
+.asof{font-size:14px;color:var(--muted)}
+.byline{font-size:15.5px;font-weight:500;color:var(--ink)}
+h2{font-family:var(--font-display);font-weight:900;font-size:23px;line-height:1.35;margin:0;text-wrap:balance}
+h3{font-size:18px;font-weight:700;margin:0;line-height:1.5}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:16px}
+.sec-head{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sec-no{font-family:var(--font-display);font-weight:900;font-size:23px;color:var(--accent)}
+
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:16px}
+.summary h2{font-size:20px}
+ol.points{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:p}
+ol.points li{counter-increment:p;display:grid;grid-template-columns:28px 1fr;gap:8px}
+ol.points li::before{content:counter(p);font-family:var(--font-display);font-weight:900;color:var(--accent);font-size:20px;line-height:1.5}
+.actions{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.actions h3{color:var(--accent)}
+.actions ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
+b,strong{font-weight:700}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.figbtn{all:unset;display:block;border-radius:4px;overflow:hidden;cursor:zoom-in;background:#fff;position:relative}
+.figbtn:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.figbtn img{display:block;width:100%;height:auto}
+.zoomtag{position:absolute;right:8px;bottom:8px;background:rgba(27,36,30,.78);color:#fff;font-size:13px;line-height:1;padding:6px 9px;border-radius:3px}
+figcaption{padding:12px 14px 14px;font-size:15.5px;line-height:1.7;border-top:1px solid var(--line)}
+figcaption .lead{font-weight:700;color:var(--accent)}
+
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+caption{caption-side:top;text-align:left;padding:10px 12px 6px;font-size:14px;color:var(--muted)}
+th,td{padding:9px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:7.5em}
+thead th{background:var(--accent);color:#fff;font-weight:500;border-top:0}
+:root[data-theme="dark"] thead th{color:#10170f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) thead th{color:#10170f}}
+tr.total td{font-weight:700;background:var(--accent-soft)}
+.sub{font-size:12.5px;font-weight:400;opacity:.85}
+.zn{font-size:13.5px;font-weight:400;word-break:keep-all}
+@media (max-width:480px){.tablewrap table{font-size:14px}.tablewrap th,.tablewrap td{padding:8px 6px}.tablewrap th:first-child,.tablewrap td:first-child{min-width:5.6em}.yr{display:block}.tablewrap th{vertical-align:bottom}}
+.down{color:var(--mark)} .up{color:var(--fill)}
+
+.info{display:flex;flex-direction:column;gap:10px}
+.info ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+.takeaway{border-left:5px solid var(--mark);padding:4px 0 4px 14px;font-weight:500}
+
+/* 網頁圖表 */
+.chartbox{padding:12px 10px 4px;display:flex;flex-direction:column;gap:8px}
+.chart{position:relative;min-height:120px}
+.chart svg{display:block;touch-action:pan-y;font-family:var(--font-body)}
+.chart .ax{font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.chart .val{font-size:12.5px;font-weight:700;fill:var(--ink);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.chart .endname{font-size:12.5px;font-weight:700;fill:var(--muted)}
+.chart .note{font-size:12px;fill:var(--muted)}
+.chart .grid{stroke:var(--grid);stroke-width:1}
+.chart .base{stroke:var(--muted);stroke-width:1}
+.chart .tick{stroke:var(--muted);stroke-width:1}
+.chart .event{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 4}
+.chart .cross{stroke:var(--ink);stroke-width:1;opacity:.45;pointer-events:none}
+.chart .dot{fill:var(--surface);stroke-width:2}
+.chart .hit{cursor:crosshair}
+.chart .terrain{fill:var(--terrain)}
+.terrain-sw{background:var(--terrain)}
+.chart .badge{font-size:12px;font-weight:700;fill:#fff}
+:root[data-theme="dark"] .chart .badge{fill:#131a15}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chart .badge{fill:#131a15}}
+ol.key{list-style:none;margin:0;padding:0 4px;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13.5px}
+ol.key .kb{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;margin-right:6px}
+@media (min-width:640px){ol.key{display:none}}
+.chart .ref{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:6 4}
+.chart .band{fill:var(--accent);opacity:.13}
+.chart .ytitle{font-size:12.5px;font-weight:700;fill:var(--muted)}
+.chart .ptitle{font-size:12.5px;font-weight:700;fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.tip{position:absolute;z-index:2;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:8px 10px;font-size:13px;line-height:1.55;min-width:150px}
+.tip-h{font-weight:700;margin-bottom:2px}
+.tip-r{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+.tip .sw{width:10px;height:10px;border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink);padding:0 4px}
+.chips .sw{width:16px;height:4px;border-radius:2px}
+.chips .sw.bar{width:10px;height:10px}
+.chart-title{font-size:14px;font-weight:700;padding:0 4px}
+.hint{font-size:12.5px;color:var(--muted);padding:0 4px}
+.events{font-size:13.5px;padding:2px 4px 8px;display:flex;flex-direction:column;gap:4px}
+.events table{font-size:13.5px}
+.events th,.events td{padding:5px 8px}
+.events thead th{background:transparent;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line)}
+
+/* 防砂壩位置示意: 上游在左，與縱剖面圖方向一致 */
+.river{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.river-title{font-size:14px;color:var(--muted)}
+.track{position:relative;height:96px;margin:0 10px}
+.track .bed{position:absolute;left:0;right:0;top:44px;height:6px;border-radius:3px;background:linear-gradient(to right,var(--mark) 0,var(--mark) 46%,var(--fill) 50%,var(--fill) 100%)}
+.track .zone{position:absolute;top:34px;height:26px;border:2px solid var(--accent);background:var(--accent-soft);border-radius:3px;opacity:.9}
+.track .dam{position:absolute;top:38px;height:18px;border:2px dashed var(--muted);border-radius:3px}
+.track .pin{position:absolute;top:36px;width:2px;height:22px;background:var(--ink)}
+.track .lab{position:absolute;transform:translateX(-50%);font-size:13px;line-height:1.3;text-align:center;white-space:nowrap}
+.track .lab.top{top:0} .track .lab.bot{top:64px}
+.track .lab b{color:var(--accent)}
+.river-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.sw{display:inline-block;width:14px;height:6px;border-radius:3px;vertical-align:middle;margin-right:5px}
+
+.matrix{display:grid;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card dl{margin:0;display:grid;grid-template-columns:3.2em 1fr;gap:6px 10px}
+.card dt{color:var(--muted);font-size:14px;padding-top:2px}
+.card dd{margin:0}
+.card dd.act{font-weight:700;color:var(--accent)}
+ul.next{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+footer{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+
+/* 放大檢視 */
+.lb{position:fixed;inset:0;background:rgba(10,14,11,.94);display:none;flex-direction:column;z-index:10}
+.lb.open{display:flex}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;color:#fff;font-size:14px}
+.lb-bar button{font:inherit;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:4px;padding:8px 14px;cursor:pointer}
+.lb-bar button:focus-visible{outline:3px solid #fff}
+.lb-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex}
+.lb-scroll img{display:block;margin:auto;background:#fff;width:100%;height:auto;max-width:none}
+.lb-scroll.big{display:block}
+.lb-scroll.big img{width:260%;margin:0}
+
+@media (min-width:900px){
+  body{font-size:18px}
+  .page{padding:36px 24px 72px;gap:36px}
+  h1{font-size:38px}
+  h2{font-size:26px}
+  .matrix{grid-template-columns:1fr 1fr}
+  .lb-scroll img{width:auto;max-width:100%;max-height:100%}
+  .lb-scroll.big img{width:180%;max-width:none;max-height:none}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.langbar{display:flex;gap:6px;align-self:flex-end;margin-bottom:2px}
+.langbar button{font:inherit;font-size:14px;line-height:1;padding:8px 12px;border-radius:999px;border:1px solid var(--line,rgba(128,128,128,.4));background:transparent;color:var(--muted);cursor:pointer}
+.langbar button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.ai-note{font-size:13.5px;line-height:1.5;color:var(--muted);border-left:3px solid var(--accent);padding:6px 10px;margin-top:2px}
+html:not([lang^="zh"]) body{line-height:1.6}
+html[lang="en"] h1{font-size:26px}
+html[lang="en"] .events th{white-space:normal;vertical-align:bottom}
+html[lang="en"] .events td:first-child{min-width:9em}
+html[lang="en"] .zn{word-break:normal}
+@media (max-width:480px){html[lang="ja"] .tablewrap table{font-size:13px}html[lang="ja"] .tablewrap th,html[lang="ja"] .tablewrap td{padding:8px 5px}html[lang="ja"] .zn{font-size:12px}html[lang="ja"] .tablewrap th:first-child,html[lang="ja"] .tablewrap td:first-child{min-width:5em}}
+@media (max-width:480px){html[lang="en"] .tablewrap table{font-size:13px}html[lang="en"] .tablewrap th:first-child,html[lang="en"] .tablewrap td:first-child{min-width:5em}html[lang="en"] .zn{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="langbar" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button></div>
+  <h1>馬太鞍溪堰塞湖潰決後現況及減災策略</h1>
+  <div class="byline">國立陽明交通大學 防災與水環境研究中心</div>
+  <div class="asof">地形資料截至 2026 年 12 月 5 日航遙測分署空載光達測量</div>
+  <div class="ai-note" id="ai-note" hidden></div>
+</header>
+
+<section class="summary" aria-labelledby="s0">
+  <h2 id="s0">摘要</h2>
+  <ol class="points">
+    <li><span>治理界點以上土砂量由潰決前 <span class="num">3.36 億m³</span> 降至 <span class="num">2.33 億m³</span>，減少 31%；2026 年 2 月以後變化趨緩。</span></li>
+    <li><span>依現況地形分析，新生堰塞湖可能量體由 800萬m³ 縮小至 200萬m³；單場 100 年重現期降雨下游溢堤風險低，考慮連續降雨河道淤積時，可能溢淹點為環保科技園區及阿陶莫附近。</span></li>
+    <li><span>河床沖淤以河道坡降約 7% 為界：大於 7% 沖刷，小於 7% 淤積。轉換段約在 6K 至 6K+500。</span></li>
+  </ol>
+  <div class="actions">
+    <h3>減災策略</h3>
+    <ol>
+      <li>以 200萬m³ 新生堰塞湖情境及連續降雨河道淤積情境，劃設下游影響範圍。</li>
+      <li>源頭崩積區持續辦理植生復育，減少地表沖刷與蝕溝下切造成的土砂流出。</li>
+      <li>未來如續辦第三期防砂壩，以沖淤轉換段 6K 至 6K+500 為候選場址。</li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="s1">
+  <div class="sec-head"><span class="sec-no">一</span><h2 id="s1">土砂現況：殘壩區崩塌速率已趨緩，土砂堆積下游河道</h2></div>
+
+  <figure>
+    <div class="chartbox">
+      <div class="chart-title">沖淤分析分區位置圖</div>
+      <button type="button" class="figbtn" data-src="map-zones.jpg" data-title="沖淤分析分區位置圖"><img src="map-zones.jpg" alt="馬太鞍溪沖淤分析 A、B、C、D1 分區範圍，底圖為坡度圖" loading="lazy" width="2600" height="1160"></button>
+      <div class="hint">點按圖片可放大檢視。</div>
+    </div>
+    <figcaption><span class="lead">圖 1</span>　A 源頭崩積區 (570 公頃)、B 殘壩區 (160 公頃)、C 壩趾至治理界點 (150 公頃)、D1 治理界點至馬太鞍溪橋 (230 公頃)。底圖為 2026/12/5 光達地形坡度圖。</figcaption>
+  </figure>
+
+  <figure>
+    <div class="chartbox">
+      <div class="chart-title">分區土砂量與月雨量</div>
+      <button type="button" class="figbtn" data-src="fig-volume-rain.png" data-title="分區土砂量與月雨量"><img src="fig-volume-rain.png" alt="各分區土砂量時序 (上) 與殘壩區、集水區月雨量 (下)" loading="lazy" width="2800" height="2240"></button>
+      <div class="hint">點按圖片可放大檢視。</div>
+      <div class="events">
+        <table>
+          <caption style="padding:6px 8px 2px">堰塞湖潰決後 72 小時累積雨量前 3 大事件 (mm)</caption>
+          <thead><tr><th>事件</th><th>殘壩區</th><th>上游集水區</th></tr></thead>
+          <tbody>
+            <tr><td>2025/9/22–24 樺加沙颱風</td><td>838</td><td>582</td></tr>
+            <tr><td>2025/11/10–13 鳳凰颱風</td><td>252</td><td>168</td></tr>
+            <tr><td>2026/8/22–25 沙德爾颱風</td><td>242</td><td>207</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <figcaption><span class="lead">圖 2</span>　各分區土砂量 (上) 與月雨量 (下) 的對應。土砂總量在 2025 年 9 月潰決及其後數月快速下降，2026 年汛期僅小幅變動。</figcaption>
+  </figure>
+
+  <div class="tablewrap">
+    <table>
+      <caption>分區土砂量 (單位：萬m³)</caption>
+      <thead><tr><th>分區</th><th>潰決前<br><span class="sub"><span class="yr">2025/</span>8/16</span></th><th>潰決後<br><span class="sub"><span class="yr">2025/</span>9/25</span></th><th>最新<br><span class="sub"><span class="yr">2026/</span>12/5</span></th><th>變化<br><span class="sub">相對潰決前</span></th></tr></thead>
+      <tbody>
+        <tr><td><b>A</b><br><span class="zn">源頭崩積區</span></td><td>13,570</td><td>13,340</td><td>13,070</td><td class="down">−500<br><span class="sub">−4%</span></td></tr>
+        <tr><td><b>B</b><br><span class="zn">殘壩區</span></td><td>20,000</td><td>11,640</td><td>5,440</td><td class="down">−14,560<br><span class="sub">−73%</span></td></tr>
+        <tr><td><b>C</b><br><span class="zn">壩趾至<wbr>治理界點</span></td><td>—</td><td>3,070</td><td>4,760</td><td class="up">+1,690<br><span class="sub">相對 9/25</span></td></tr>
+        <tr class="total"><td><b>A+B+C</b><br><span class="zn">治理界點以上</span></td><td>33,570</td><td>28,050</td><td>23,270</td><td class="down">−10,300<br><span class="sub">−31%</span></td></tr>
+        <tr><td><b>D1</b><br><span class="zn">治理界點至<wbr>馬太鞍溪橋</span></td><td>—</td><td>880</td><td>1,970</td><td class="up">+1,090<br><span class="sub">相對 9/25</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info">
+    <ul>
+      <li><b>潰壩前：</b>2025 年 8 月 16 日治理界點以上土砂量約 3.36 億m³，其中殘壩區 (B) 約 2.0 億m³。</li>
+      <li><b>潰壩期間：</b>9 月 23 日樺加沙颱風溢流潰決 (殘壩區 72 小時累積雨量 838 mm)，至 9 月 25 日殘壩區減少約 8,400萬m³，壩趾至治理界點 (C) 新增堆積約 3,100萬m³。</li>
+      <li><b>潰壩後至今：</b>殘壩區持續流失至 5,440萬m³ (較潰決前 −73%)；源頭崩積區 (A) 局部沖刷 (−4%)；C 區堆積增至約 4,800萬m³。</li>
+    </ul>
+    <p class="takeaway">小結：116 年汛期，對下游河道淤積影響最大的是河道上的不安定土砂，即 C 區約 4,800萬m³ 與 D1 區約 2,000萬m³。B 區殘壩約 5,400萬m³ 將於降雨期間逐漸往下游運移。A 區以植生復育防止坡面沖蝕、減少下游土砂來源為重點。</p>
+  </div>
+
+  <h3>新生堰塞湖情境 (以 10K+750 斷面為例)</h3>
+  <figure>
+    <div class="chartbox">
+      <div class="chart-title">橫剖面 10K+750</div>
+      <div class="chips">
+        <span><i class="sw" style="background:var(--sT)"></i>2022/7/1</span>
+        <span><i class="sw" style="background:var(--e5)"></i>2026/12/5</span>
+        <span><i class="sw" style="background:var(--slip)"></i>保守情境深層滑動面</span>
+        <span><i class="sw bar" style="background:var(--damfill)"></i>天然壩 (堆積體)</span>
+        <span><i class="sw bar terrain-sw"></i>2022 年以來堆積範圍</span>
+      </div>
+      <div class="chart" id="c-xs10750"></div>
+      <ol class="key">
+        <li><span class="kb" style="background:var(--dam)">1</span>溢流口高程約 1,010 公尺</li>
+        <li><span class="kb" style="background:var(--dam)">2</span>壩高約 140 公尺</li>
+        <li><span class="kb" style="background:var(--slip)">3</span>滑動深度約 100 公尺</li>
+        <li><span class="kb" style="background:var(--dam)">4</span>抵達角 17°</li>
+      </ol>
+      <div class="hint">水平與垂直同比例。</div>
+    </div>
+    <figcaption><span class="lead">圖 3</span>　殘壩右岸仍有厚層堆積。保守情境下深層滑動深度約 100 公尺，滑動土體若阻塞河道 (橘色範圍)，溢流口高程約 1,010 公尺、壩高約 140 公尺。</figcaption>
+  </figure>
+  <div class="info">
+    <ul>
+      <li>陽明交大依現況地形進行邊坡穩定分析，新生堰塞湖可能量體由 800萬m³ 縮小至 200萬m³。</li>
+      <li>據此重新進行水理分析：極端情境下，單場 100 年重現期降雨事件下游溢堤風險低。</li>
+      <li>考慮連續降雨河道淤積情境，可能溢淹點為環保科技園區及阿陶莫附近。</li>
+    </ul>
+    <p class="takeaway">對策：依上述情境劃設下游影響範圍。</p>
+  </div>
+</section>
+
+<section aria-labelledby="s2">
+  <div class="sec-head"><span class="sec-no">二</span><h2 id="s2">河道坡降與沖淤：7% 是沖刷與淤積的分界</h2></div>
+
+  <figure>
+    <div class="chartbox">
+      <div class="chart-title">河道里程位置圖</div>
+      <button type="button" class="figbtn" data-src="map-chainage.jpg" data-title="河道里程位置圖"><img src="map-chainage.jpg" alt="馬太鞍溪河道縱剖面線與里程標示，底圖為正射影像" loading="lazy" width="2600" height="1160"></button>
+      <div class="hint">點按圖片可放大檢視。</div>
+    </div>
+    <figcaption><span class="lead">圖 4</span>　河道縱剖面線與里程標示，里程自治理界點 (0K) 起算，往上游為正；殘壩區約在 8K+500 至 11K。</figcaption>
+  </figure>
+
+  <figure>
+    <div class="chartbox">
+      <div class="chart-title">河道縱剖面與多期河床高程變化</div>
+      <button type="button" class="figbtn" data-src="fig-profile.png" data-title="河道縱剖面與多期河床高程變化"><img src="fig-profile.png" alt="馬太鞍溪帶狀縱剖面 (上) 與多期河床最低點高程變化 (下)" loading="lazy" width="3438" height="2035"></button>
+      <div class="hint">點按圖片可放大檢視。</div>
+    </div>
+    <figcaption><span class="lead">圖 5</span>　潰決前原河道平均坡降約 7%。現況 6K+500 以下坡降約 5%，河床較 2022 年淤高約 40 至 80 公尺；6K+500 以上坡降 8% 至 12%，目前河床淤積高度最大仍有約 110 公尺，將持續下切。</figcaption>
+  </figure>
+
+  <figure>
+    <div class="chartbox">
+      <div class="chart-title">沿程河道坡降與累積沖淤 (1K 至 10K+500)</div>
+      <div class="chips">
+        <span><i class="sw" style="background:var(--sT)"></i>河道坡降 (2025/10/13)</span>
+        <span><i class="sw bar" style="background:var(--fill)"></i>淤積</span>
+        <span><i class="sw bar" style="background:var(--mark)"></i>沖刷</span>
+      </div>
+      <div class="chart" id="c-slope"></div>
+      <div class="hint">河床高程變化期間為 2025/10/13 至 2026/9/14。點按圖面可查看各斷面數值。</div>
+    </div>
+    <figcaption><span class="lead">圖 6</span>　每 0.5 公里切一剖面分析，上圖黑線為河道坡降，虛線為 7%。坡降高於 7% 的斷面沖刷 (紅)，低於 7% 的斷面淤積 (藍)。沖淤轉換段在 6K 至 6K+500 (綠色帶)。</figcaption>
+  </figure>
+
+  <h3>防砂壩參考位置 (以 6K+400 斷面為例)</h3>
+  <figure>
+    <div class="chartbox">
+      <div class="chart-title">橫剖面 6K+400</div>
+      <div class="chips">
+        <span><i class="sw" style="background:var(--sT)"></i>2022/7/1</span>
+        <span><i class="sw" style="background:var(--e1)"></i>2025/9/25</span>
+        <span><i class="sw" style="background:var(--e3)"></i>2025/11/16</span>
+        <span><i class="sw" style="background:var(--e4)"></i>2026/9/14</span>
+        <span><i class="sw" style="background:var(--e5)"></i>2026/12/5 (最新)</span>
+        <span><i class="sw bar terrain-sw"></i>淤積範圍</span>
+      </div>
+      <div class="chart" id="c-xs6400"></div>
+      <div class="hint">水平與垂直同比例。手機顯示河谷底部放大範圍，電腦顯示較完整斷面。</div>
+    </div>
+    <figcaption><span class="lead">圖 7</span>　6K+400 為 V 形隘口，主深槽寬約 70 公尺；潰決後河道淤高約 60 公尺，其後各期河床高程變動僅數公尺。</figcaption>
+  </figure>
+
+  <div class="river" role="img" aria-label="防砂壩位置示意：一期 1K+500，二期 4K+500，三期參考範圍 6K 至 6K+500；殘壩區 8K+500 至 11K。">
+    <div class="river-title">防砂壩位置示意 (里程自治理界點起算，上游在左)</div>
+    <div class="track">
+      <div class="bed"></div>
+      <div class="dam" style="left:8.33%;width:20.83%"></div>
+      <div class="zone" style="left:45.83%;width:4.17%"></div>
+      <div class="lab bot" style="left:18.75%">殘壩區<br>8K+500 至 11K</div>
+      <div class="pin" style="left:87.5%"></div>
+      <div class="pin" style="left:62.5%"></div>
+      <div class="lab top" style="left:47.9%"><b>三期參考範圍</b><br>6K 至 6K+500</div>
+      <div class="lab bot" style="left:62.5%">二期<br>4K+500</div>
+      <div class="lab bot" style="left:87.5%">一期<br>1K+500</div>
+    </div>
+    <div class="river-ends"><span>12K</span><span>0K 治理界點</span></div>
+    <div class="legend"><span><i class="sw" style="background:var(--mark)"></i>河道坡降大於 7%，沖刷段</span><span><i class="sw" style="background:var(--fill)"></i>河道坡降小於 7%，淤積段</span></div>
+  </div>
+
+  <div class="info">
+    <ul>
+      <li>一期防砂壩施作點為 1K+500，二期為 4K+500。</li>
+      <li>轉換段上游為沖刷段，是下游淤積土砂的來源。在轉換段設壩，可從沖刷段的出口控制土砂下移。</li>
+      <li>6K+400 為河道較窄的隘口，阻砂效益最高，惟須注意基礎掏空。</li>
+    </ul>
+    <p class="takeaway">對策：未來如續辦第三期防砂壩，以 6K 至 6K+500 為候選場址。</p>
+  </div>
+</section>
+
+<section aria-labelledby="s3">
+  <div class="sec-head"><span class="sec-no">三</span><h2 id="s3">對策彙整與後續工作</h2></div>
+  <div class="matrix">
+    <div class="card">
+      <h3>新生堰塞湖</h3>
+      <dl>
+        <dt>資訊</dt><dd>可能量體 800萬m³ 縮小至 200萬m³；單場 100 年降雨溢堤風險低，連續降雨河道淤積時環保科技園區及阿陶莫附近可能溢淹。</dd>
+        <dt>對策</dt><dd class="act">依新情境劃設下游影響範圍。</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>河道土砂</h3>
+      <dl>
+        <dt>資訊</dt><dd>河道坡降約 7% 為沖淤分界，轉換段在 6K 至 6K+500；6K+400 為河道較窄的隘口。</dd>
+        <dt>對策</dt><dd class="act">第三期防砂壩以 6K 至 6K+500 為候選場址。</dd>
+      </dl>
+    </div>
+  </div>
+  <h3>後續工作</h3>
+  <ul class="next">
+    <li>持續以多期空載光達掌握分區土砂量與殘壩區邊坡活動性。</li>
+    <li>持續辦理下游河道疏浚，維持通洪斷面。</li>
+    <li>候選場址之壩址位置，須再確認基礎條件後選定。</li>
+  </ul>
+</section>
+
+<footer>
+  <div>資料分析與製圖：國立陽明交通大學 防災與水環境研究中心</div>
+  <div>資料來源：林保署航遙測分署、水利署多期光達數值地形 (2022/7/1 至 2026/12/5)、中央氣象署 QPE 雨量 (殘壩區、上游集水區)、林保署花蓮分署「馬太鞍溪堰塞湖中長期處理策略」期中報告。</div>
+  <div>土砂量 A、B、C 區採各期填方體積，D1 區採體積減少量 (淨堆積量)，四捨五入至 10 萬m³。河道坡降與沖淤統計範圍為 1K 至 10K+500；1K 下游受人為疏濬影響、11K 以上由遷急點後退主控，不納入統計。</div>
+</footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+  <div class="lb-bar">
+    <span id="lbTitle"></span>
+    <span style="display:flex;gap:8px"><button type="button" id="lbZoom">放大</button><button type="button" id="lbClose">關閉</button></span>
+  </div>
+  <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div>
+</div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),sc=document.getElementById('lbScroll'),
+      t=document.getElementById('lbTitle'),z=document.getElementById('lbZoom'),last=null;
+  function setBig(on){
+    sc.classList.toggle('big',on); z.textContent=on?'縮小':'放大';
+    if(on){sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;sc.scrollTop=0}
+  }
+  function open(b){last=b;img.src=b.dataset.src;img.alt=b.querySelector('img').alt;t.textContent=(b.closest('figure').querySelector('.chart-title')||{}).textContent||b.dataset.title;
+    lb.classList.add('open');document.body.style.overflow='hidden';setBig(false);z.focus()}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
+  document.querySelectorAll('.figbtn').forEach(function(b){b.addEventListener('click',function(){open(b)})});
+  z.addEventListener('click',function(){setBig(!sc.classList.contains('big'))});
+  img.addEventListener('click',function(){setBig(!sc.classList.contains('big'))});
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+})();
+</script>
+<script src="i18n-data.js"></script>
+<script>
+(function(){
+  var I=window.MTA_I18N||{page:{},chart:{},note:{},title:{}};
+  var SEL='h1,h2,h3,.sec-no,.byline,.asof,ol.points>li,.actions li,figcaption,p.takeaway,th,td,caption,.chart-title,.chips>span,.hint,ol.key>li,.info li,dt,dd,.river-title,.track .lab,.river-ends>span,.legend>span,ul.next>li,footer>div,#lbZoom,#lbClose';
+  var nodes=[];
+  document.querySelectorAll(SEL).forEach(function(e){
+    var k=e.innerHTML.replace(/\s+/g,' ').trim();
+    if(I.page[k]) nodes.push({e:e,zh:e.innerHTML,t:I.page[k]});
+  });
+  window.MTA_LANG='zh';
+  window.MTA_T=function(s){ var l=window.MTA_LANG, t=I.chart[s]; return (l!=='zh'&&t&&t[l])?t[l]:s; };
+  function setLang(l,save){
+    if(l!=='en'&&l!=='ja') l='zh';
+    window.MTA_LANG=l;
+    document.documentElement.lang=l==='zh'?'zh-Hant':l;
+    nodes.forEach(function(n){ n.e.innerHTML=l==='zh'?n.zh:n.t[l]; });
+    document.title=I.title[l]||I.title.zh||document.title;
+    var note=document.getElementById('ai-note');
+    note.hidden=l==='zh'; note.textContent=l==='zh'?'':I.note[l];
+    document.querySelectorAll('.langbar button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false'); });
+    if(window.MTA&&window.MTA.renderAll) window.MTA.renderAll();
+    if(save){ try{ localStorage.setItem('mta-lang',l); }catch(e){} }
+  }
+  document.querySelectorAll('.langbar button').forEach(function(b){ b.addEventListener('click',function(){ setLang(b.dataset.lang,true); }); });
+  var init='zh';
+  try{ init=localStorage.getItem('mta-lang')||'zh'; }catch(e){}
+  var q=/[?&#]lang=(zh|en|ja)/.exec(location.search+location.hash); if(q) init=q[1];
+  if(init!=='zh') setLang(init,false);
+  window.MTA_setLang=setLang;
+})();
+</script>
+<script src="chartdata.js"></script>
+<script src="charts.js"></script>
+</body>
+</html>
